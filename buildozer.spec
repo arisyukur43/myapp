@@ -14,6 +14,7 @@ android.ndk = 25b
 android.build_tools_version = 33.0.0
 android.accept_sdk_license = True
 android.archs = arm64-v8a, armeabi-v7a
+p4a.branch = v2024.01.21
 android.allow_backup = True
 android.skip_update = True
 osx.kivy_version = 2.2.0
