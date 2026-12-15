@@ -22,7 +22,7 @@ version = 1.0.0
 
 # Library Python
 # Tambahkan library lain jika aplikasi menggunakannya
-requirements = python3,kivy
+requirements = python3,kivy==2.3.1
 
 # Orientasi aplikasi
 orientation = portrait
