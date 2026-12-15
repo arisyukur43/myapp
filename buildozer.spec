@@ -37,7 +37,7 @@ android.permissions = INTERNET
 android.api = 35
 android.minapi = 24
 android.ndk = 25b
-android.ndk_api = 23
+android.ndk_api = 24
 
 # Android SDK dan Build Tools
 android.sdk = 35
