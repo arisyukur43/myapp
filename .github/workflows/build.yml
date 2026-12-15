@@ -1,4 +1,6 @@
+
 name: Build APK
+
 on:
   push:
     branches:
@@ -14,87 +16,62 @@ jobs:
     runs-on: ubuntu-22.04
 
     env:
-      PIP_CONSTRAINT: ${{ runner.temp }}/pip-constraints.txt
       PIP_DISABLE_PIP_VERSION_CHECK: "1"
       ANDROID_HOME: ${{ github.workspace }}/android-sdk
       ANDROID_SDK_ROOT: ${{ github.workspace }}/android-sdk
 
     steps:
-      # 1. Ambil source code repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Setup Python
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.10"
 
-      # 3. Setup Java
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
 
-      # 4. Batasi versi pip
       - name: Configure pip version
         run: |
           echo "pip<26" > "$RUNNER_TEMP/pip-constraints.txt"
+          echo "PIP_CONSTRAINT=$RUNNER_TEMP/pip-constraints.txt" >> "$GITHUB_ENV"
           python -m pip install --upgrade "pip<26"
           python -m pip --version
 
-      # 5. Install kebutuhan Linux
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            git \
-            zip \
-            unzip \
-            openjdk-17-jdk \
-            autoconf \
-            automake \
-            libtool \
-            pkg-config \
-            zlib1g-dev \
-            libncurses5-dev \
-            libncursesw5-dev \
-            libtinfo5 \
-            cmake \
-            libffi-dev \
-            libssl-dev \
+            git zip unzip \
+            autoconf automake libtool \
+            pkg-config zlib1g-dev \
+            libncurses5-dev libncursesw5-dev \
+            libtinfo5 cmake \
+            libffi-dev libssl-dev \
             build-essential
 
-      # 6. Setup Android SDK
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
-      # 7. Install Android SDK packages
       - name: Install Android SDK packages
         run: |
           sdkmanager --install "platform-tools"
           sdkmanager --install "platforms;android-33"
           sdkmanager --install "build-tools;33.0.0"
-
           yes | sdkmanager --licenses || true
 
-          echo "Checking Android SDK..."
-          ls "$ANDROID_SDK_ROOT/build-tools/33.0.0"
           test -f "$ANDROID_SDK_ROOT/build-tools/33.0.0/aidl"
 
-      # 8. Hubungkan Android SDK dengan Buildozer
       - name: Prepare Buildozer Android SDK
         run: |
           mkdir -p "$HOME/.buildozer/android/platform"
-
           ln -sfn "$ANDROID_SDK_ROOT" \
             "$HOME/.buildozer/android/platform/android-sdk"
 
-          echo "ANDROID SDK:"
-          ls "$ANDROID_SDK_ROOT"
-
-      # 9. Install Buildozer dan Cython
       - name: Install Python dependencies
         run: |
           python -m pip install \
@@ -105,18 +82,15 @@ jobs:
           python --version
           pip --version
 
-      # 10. Bersihkan hasil build lama
       - name: Clean previous build
         run: |
           rm -rf .buildozer
           rm -rf bin
 
-      # 11. Build APK
       - name: Build APK
         run: |
           buildozer -v android debug
 
-      # 12. Upload APK
       - name: Upload APK
         uses: actions/upload-artifact@v4
         if: success()
@@ -125,4 +99,3 @@ jobs:
           path: bin/*.apk
           if-no-files-found: error
           retention-days: 7
-
