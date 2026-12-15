@@ -1,4 +1,3 @@
-
 name: Build APK
 
 on:
@@ -17,8 +16,6 @@ jobs:
 
     env:
       PIP_DISABLE_PIP_VERSION_CHECK: "1"
-      ANDROID_HOME: ${{ github.workspace }}/android-sdk
-      ANDROID_SDK_ROOT: ${{ github.workspace }}/android-sdk
 
     steps:
       - name: Checkout repository
@@ -59,18 +56,28 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          command -v sdkmanager
+
           sdkmanager --install "platform-tools"
           sdkmanager --install "platforms;android-33"
           sdkmanager --install "build-tools;33.0.0"
+
           yes | sdkmanager --licenses || true
 
-          test -f "$ANDROID_SDK_ROOT/build-tools/33.0.0/aidl"
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          test -f "$SDK/build-tools/33.0.0/aidl"
 
       - name: Prepare Buildozer Android SDK
         run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+
+          echo "Android SDK: $SDK"
+          command -v sdkmanager
+
           mkdir -p "$HOME/.buildozer/android/platform"
-          ln -sfn "$ANDROID_SDK_ROOT" \
-            "$HOME/.buildozer/android/platform/android-sdk"
+          ln -sfn "$SDK" "$HOME/.buildozer/android/platform/android-sdk"
 
       - name: Install Python dependencies
         run: |
