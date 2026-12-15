@@ -1,3 +1,4 @@
+```yaml
 name: Build APK
 
 on:
@@ -69,19 +70,19 @@ jobs:
           SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           test -f "$SDK/build-tools/33.0.0/aidl"
 
-            - name: Prepare Buildozer Android SDK
-              run: |
-            SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+      - name: Prepare Buildozer Android SDK
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
 
-            echo "Android SDK: $SDK"
+          echo "Android SDK: $SDK"
 
-            SDKMANAGER=$(find "$SDK/cmdline-tools" -type f -name sdkmanager | head -n 1)
+          SDKMANAGER=$(find "$SDK/cmdline-tools" -type f -name sdkmanager | head -n 1)
 
-            if [ -z "$SDKMANAGER" ]; then
-              echo "ERROR: sdkmanager tidak ditemukan"
-              find "$SDK" -type f -name sdkmanager
-              exit 1
-            fi
+          if [ -z "$SDKMANAGER" ]; then
+            echo "ERROR: sdkmanager tidak ditemukan"
+            find "$SDK" -type f -name sdkmanager
+            exit 1
+          fi
 
           mkdir -p "$SDK/tools/bin"
           ln -sfn "$SDKMANAGER" "$SDK/tools/bin/sdkmanager"
@@ -119,3 +120,4 @@ jobs:
           path: bin/*.apk
           if-no-files-found: error
           retention-days: 7
+```
