@@ -13,8 +13,8 @@ from kivy.uix.textinput import TextInput
 from kivy.metrics import dp
 
 # ISI DENGAN DATA PROJECT SUPABASE
-SUPABASE_URL = "MASUKKAN_PROJECT_URL"
-SUPABASE_KEY = "MASUKKAN_PUBLISHABLE_KEY"
+SUPABASE_URL = "https://nhftwbmqkhisdawbyyyp.supabase.co/rest/v1/"
+SUPABASE_KEY = "sb_publishable_64xbtQjpGeY14eaTqKW5XQ_sztUSjJa"
 
 def ambil_data(tabel):
     url = (
