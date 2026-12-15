@@ -1,30 +1,82 @@
+
 [app]
-title = Arisyukur App
-package.name = arisyukurapp
-package.domain = org.test
+
+# Nama aplikasi
+title = MyApp
+
+# Nama package aplikasi
+package.name = myapp
+package.domain = org.example
+
+# Folder sumber aplikasi
 source.dir = .
-source.include_exts = py,png,jpg,kv,atlas
-version = 0.1
+
+# File yang akan dimasukkan ke APK
+source.include_exts = py,png,jpg,jpeg,kv,atlas,json,txt,ttf,otf,mp3,wav
+
+# File yang tidak perlu dimasukkan
+source.exclude_dirs = .git,.github,.buildozer,bin,__pycache__
+
+# Versi aplikasi
+version = 1.0.0
+
+# Library Python
+# Tambahkan library lain jika aplikasi menggunakannya
 requirements = python3,kivy
+
+# Orientasi aplikasi
 orientation = portrait
+
+# Dukungan layar
 fullscreen = 0
-android.api = 33
-android.minapi = 24
+
+# Android permissions
+android.permissions = INTERNET
+
+# Android API
+android.api = 35
+android.minapi = 23
 android.ndk = 25b
+android.ndk_api = 23
+
+# Android SDK dan Build Tools
+android.sdk = 35
 android.build_tools_version = 35.0.0
+
+# Arsitektur Android
+android.archs = arm64-v8a
+
+# Lisensi Android
 android.accept_sdk_license = True
-android.archs = arm64-v8a, armeabi-v7a
-p4a.branch = v2024.01.21
+
+# Izinkan Buildozer memperbarui komponen SDK
+android.skip_update = False
+
+# Android application settings
+android.enable_androidx = True
+
+# Pengaturan tambahan
 android.allow_backup = True
-android.skip_update = true
-osx.kivy_version = 2.2.0
-ios.kivy_ios_url = https://github.com/kivy/kivy-ios
-ios.kivy_ios_branch = master
-ios.ios_deploy_url = https://github.com/phonegap/ios-deploy
-ios.ios_deploy_branch = 1.12.2
-ios.codesign.allowed = false
+
+# Icon aplikasi
+# Aktifkan jika file icon.png tersedia
+# icon.filename = %(source.dir)s/icon.png
+
+# Splash screen
+# Aktifkan jika file presplash.png tersedia
+# presplash.filename = %(source.dir)s/presplash.png
+
+# Nama file APK debug
+android.debug_artifact = apk
+
+# Log level
+log_level = 2
+
 
 [buildozer]
+
+# Direktori kerja Buildozer
 log_level = 2
+
+# Peringatan konfigurasi
 warn_on_root = 1
-p4a.branch = v2024.01.21
