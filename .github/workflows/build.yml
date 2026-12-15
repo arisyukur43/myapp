@@ -1,5 +1,5 @@
 
-name: Build APK
+name: Build SIAP DESA GUMANANO APK
 
 on:
   push:
@@ -59,16 +59,15 @@ jobs:
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-          command -v sdkmanager
 
           sdkmanager --install "platform-tools"
-          sdkmanager --install "platforms;android-33"
-          sdkmanager --install "build-tools;33.0.0"
+          sdkmanager --install "platforms;android-35"
+          sdkmanager --install "build-tools;35.0.0"
 
           yes | sdkmanager --licenses || true
 
           SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          test -f "$SDK/build-tools/33.0.0/aidl"
+          test -f "$SDK/build-tools/35.0.0/aidl"
 
       - name: Prepare Buildozer Android SDK
         run: |
@@ -80,7 +79,6 @@ jobs:
 
           if [ -z "$SDKMANAGER" ]; then
             echo "ERROR: sdkmanager tidak ditemukan"
-            find "$SDK" -type f -name sdkmanager
             exit 1
           fi
 
@@ -90,18 +88,23 @@ jobs:
           mkdir -p "$HOME/.buildozer/android/platform"
           ln -sfn "$SDK" "$HOME/.buildozer/android/platform/android-sdk"
 
-          echo "sdkmanager berhasil disiapkan:"
-          ls -l "$SDK/tools/bin/sdkmanager"
+          echo "Android SDK berhasil disiapkan"
 
       - name: Install Python dependencies
         run: |
           python -m pip install \
             "buildozer==1.6.0" \
-            "cython==0.29.36"
+            "Cython==0.29.36"
 
           buildozer --version
           python --version
           pip --version
+
+      - name: Validate project files
+        run: |
+          test -f main.py
+          test -f buildozer.spec
+          echo "File proyek ditemukan"
 
       - name: Clean previous build
         run: |
@@ -116,8 +119,7 @@ jobs:
         uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: myapp-android-apk
+          name: SIAP-DESA-GUMANANO-APK
           path: bin/*.apk
           if-no-files-found: error
           retention-days: 7
-
