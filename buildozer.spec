@@ -24,7 +24,7 @@ version = 1.0.0
 requirements = python3,kivy==2.3.1,plyer
 
 # Branch python-for-android
-p4a.branch = develop
+p4a.branch = master
 
 # Orientasi aplikasi
 orientation = portrait
