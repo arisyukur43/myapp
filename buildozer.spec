@@ -24,6 +24,9 @@ version = 1.0.0
 # Tambahkan library lain jika aplikasi menggunakannya
 requirements = python3,kivy==2.3.1
 
+# Gunakan branch python-for-android yang sudah diperbaiki
+p4a.branch = develop
+
 # Orientasi aplikasi
 orientation = portrait
 
