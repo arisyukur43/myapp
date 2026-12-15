@@ -13,31 +13,44 @@ from kivy.uix.textinput import TextInput
 from kivy.metrics import dp
 
 # ISI DENGAN DATA PROJECT SUPABASE
-SUPABASE_URL = "https://nhftwbmqkhisdawbyyyp.supabase.co/rest/v1/"
+SUPABASE_URL = "https://nhftwbmqkhisdawbyyyp.supabase.co"
 SUPABASE_KEY = "sb_publishable_64xbtQjpGeY14eaTqKW5XQ_sztUSjJa"
 
 def ambil_data(tabel):
+    if tabel not in (
+        "announcements",
+        "village_news",
+        "village_agenda"
+    ):
+        return None
+
+    urutan = (
+        "event_date.asc"
+        if tabel == "village_agenda"
+        else "created_at.desc"
+    )
+
     url = (
         SUPABASE_URL.rstrip("/")
         + "/rest/v1/" + tabel
-        + "?select=*&is_published=eq.true&order=created_at.desc"
+        + "?select=*&is_published=eq.true&order=" + urutan
     )
 
     req = urllib.request.Request(
         url,
         headers={
-            "apikey": SUPABASE_KEY,
-            "Authorization": "Bearer " + SUPABASE_KEY
+            "apikey": SUPABASE_KEY
         }
     )
 
     try:
         with urllib.request.urlopen(req, timeout=15) as response:
-            return json.loads(response.read().decode("utf-8"))
+            return json.loads(
+                response.read().decode("utf-8")
+            )
     except Exception as e:
         print("Kesalahan Supabase:", e)
         return None
-
 
 class Halaman(Screen):
     pass
